@@ -49,8 +49,20 @@ def _classify(ip):
     return "Global unicast"
 
 
-def _v6(n: int) -> str:
-    return ":".join(f"{(n >> s) & 0xFFFF:04x}" for s in range(112, -1, -16))
+def _from_v6(ip):
+    n = int(ip)
+    v4 = ip.ipv4_mapped or ip.sixtofour
+    if v4 is None and ip in NAT64:
+        v4 = ipaddress.IPv4Address(n & 0xFFFFFFFF)
+    return {
+        "input": str(ip),
+        "version": 6,
+        "compressed": ip.compressed,
+        "expanded": ip.exploded,
+        "binary": ":".join(f"{(n >> s) & 0xFFFF:016b}" for s in range(112, -1, -16)),
+        "type": _classify(ip),
+        "embedded_ipv4": str(v4) if v4 else None,
+    }
 
 
 def convert(address: str) -> dict:
