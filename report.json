@@ -1,0 +1,31 @@
+{
+  "source_file": "input.pcap",
+  "total_packets": 10,
+  "total_bytes": 783,
+  "parse_errors": 0,
+  "protocol_counts": {
+    "tcp": 5,
+    "udp": 3,
+    "icmp": 2,
+    "other": 0
+  },
+  "application_counts": {
+    "http": 5,
+    "https": 0,
+    "dns": 2
+  },
+  "protocol_distribution": {
+    "TCP": 50.00,
+    "UDP": 30.00,
+    "ICMP": 20.00,
+    "Other": 0.00
+  },
+  "top_source_ip": {
+    "ip": "192.168.1.10",
+    "count": 6
+  },
+  "top_destination_ip": {
+    "ip": "192.168.1.10",
+    "count": 4
+  }
+}
